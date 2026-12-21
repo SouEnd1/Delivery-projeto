@@ -1,5 +1,7 @@
 package com.deliverytech.delivery_api.service;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -27,7 +29,14 @@ public class ClienteService {
             cliente.setAtivo(true);
 
             cliente = clienteRepository.save(cliente);
-            return new ClienteResponse(cliente.getId(), cliente.getNome(), cliente.getEmail(), cliente.getTelefone(), cliente.getEndereco(), cliente.isAtivo());
+            return new ClienteResponse(cliente.getId(), cliente.getNome(), cliente.getEmail(), cliente.getTelefone(),
+                    cliente.getEndereco(), cliente.isAtivo());
         }
+    }
+
+    public List<ClienteResponse> listarTodos() {
+        return clienteRepository.findAll().stream().map(cliente -> new ClienteResponse(cliente.getId(),
+                cliente.getNome(), cliente.getEmail(), cliente.getTelefone(), cliente.getEndereco(), cliente.isAtivo()))
+                .toList();
     }
 }
