@@ -26,7 +26,6 @@ public class Cliente {
     private String telefone;
     private String endereco;
     private boolean ativo;
-
     /*
     TO-DO: add Data em que o Cliente foi cadastrado no sistema
     private LocalDateTime dataCastrado; 
