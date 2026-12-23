@@ -39,4 +39,24 @@ public class ClienteService {
                 cliente.getNome(), cliente.getEmail(), cliente.getTelefone(), cliente.getEndereco(), cliente.isAtivo()))
                 .toList();
     }
+
+    public ClienteResponse buscarPorId(Long id) {
+        Cliente cliente = clienteRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Cliente não encontrado"));
+        return new ClienteResponse(cliente.getId(), cliente.getNome(), cliente.getEmail(), cliente.getTelefone(),
+                cliente.getEndereco(), cliente.isAtivo());
+    }
+
+    public ClienteResponse atualizarCliente(Long id, ClienteRequest clienteAtualizado) {
+        Cliente clienteExistente = clienteRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Cliente não encontrado"));
+        clienteExistente.setNome(clienteAtualizado.nome());
+        clienteExistente.setEmail(clienteAtualizado.email());
+        clienteExistente.setTelefone(clienteAtualizado.telefone());
+        clienteExistente.setEndereco(clienteAtualizado.endereco());
+        return new ClienteResponse(clienteRepository.save(clienteExistente).getId(), clienteExistente.getNome(),
+                clienteExistente.getEmail(), clienteExistente.getTelefone(), clienteExistente.getEndereco(),
+                clienteExistente.isAtivo());
+    }
+
 }
